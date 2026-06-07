@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Feeri Holding | الاستراتيجية التسويقية المتكاملة</title>
+    <!-- Tabler Icons (CDN) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --feeri-yellow: #F5B81B;
+            --feeri-purple: #6F4FBF;
+            --feeri-green: #2A9D8F;
+            --feeri-dark: #1A1A1A;
+            --feeri-black: #0F0F0F;
+            --feeri-card-bg: rgba(26, 26, 26, 0.8);
+            --border-glow: rgba(245, 184, 27, 0.25);
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        /* تحسين الطباعة إلى PDF */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0.2in;
+            }
+            .main-container {
+                background: white !important;
+                box-shadow: none;
+                border: 1px solid #ddd;
+                padding: 0.8rem;
+                margin: 0;
+                max-width: 100%;
+                border-radius: 0;
+            }
+            .card, .pillar-card, .hook-card, .script-box {
+                background: #f9f9f9 !important;
+                color: #111 !important;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+            .badge-yellow, .badge-purple, .badge-green {
+                background: #eaeaea;
+                color: #222;
+                border: 0.5px solid #aaa;
+            }
+            .section-title {
+                color: #b45f06;
+                border-right-color: #b45f06;
+            }
+            .tab-btn {
+                display: none;
+            }
+            .tabs-wrap {
+                display: none;
+            }
+            .tab-pane {
+                display: block !important;
+                page-break-before: avoid;
+                margin-bottom: 24px;
+            }
+            .hero {
+                border-bottom: 2px solid #F5B81B;
+            }
+            .logo-text {
+                background: none;
+                color: #000;
+            }
+            .day-cell {
+                background: #f0f0f0;
+                color: #222;
+            }
+            button.smart-btn {
+                display: none;
+            }
+            .week-row {
+                break-inside: avoid;
+            }
+            .grid-2, .grid-3 {
+                break-inside: avoid;
+            }
+            .card, .pillar-card {
+                break-inside: avoid;
+            }
+        }
+
+        /* خلفية بنفسجية غامقة مع تدرجات ساحرة */
+        body {
+            background: radial-gradient(ellipse at 30% 40%, #2E1A47, #0D071A, #05020C);
+            font-family: var(--font-sans);
+            color: #EDEDED;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+        /* إضافة تأثير ضبابي بنفسجي عميق */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 20%, rgba(111, 79, 191, 0.2), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(15, 10, 25, 0.7);
+            backdrop-filter: blur(3px);
+            border-radius: 2rem;
+            padding: 2rem 1.8rem;
+            border: 1px solid rgba(111, 79, 191, 0.4);
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(111, 79, 191, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* header مع الشعار */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(111, 79, 191, 0.6);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo-box {
+            background: linear-gradient(145deg, #2b1e3b, #1a1128);
+            border-radius: 24px;
+            padding: 8px 18px;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            box-shadow: 0 0 0 1px #F5B81B33, 0 6px 14px rgba(0,0,0,0.4);
+        }
+        .logo-text {
+            font-weight: 800;
+            font-size: 32px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #F5B81B, #C89EFF, #2A9D8F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-sub {
+            font-weight: 600;
+            font-size: 18px;
+            color: #cdb5ff;
+        }
+        .tagline {
+            color: #cbbdff;
+            font-size: 14px;
+            border-right: 2px solid var(--feeri-yellow);
+            padding-right: 16px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 500;
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 0.2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(120deg, #FFF, #F5B81B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #f0c674;
+            margin: 1.8rem 0 0.8rem 0;
+            border-right: 3px solid #b87cff;
+            padding-right: 12px;
+        }
+
+        /* tabs متقدمة */
+        .tabs-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1.5rem 0 1.2rem;
+            border-bottom: 1px solid rgba(111,79,191,0.5);
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #ddd;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .tab-btn.active {
+            background: linear-gradient(110deg, #7C3AED, #5B21B6);
+            color: white;
+            box-shadow: 0 2px 8px rgba(111,79,191,0.5);
+        }
+        .tab-pane {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* cards */
+        .card {
+            background: rgba(20, 15, 35, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            border: 0.5px solid rgba(111,79,191,0.4);
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+        .grid-2, .grid-3 {
+            display: grid;
+            gap: 1rem;
+        }
+        .grid-2 { grid-template-columns: repeat(2,1fr); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); }
+
+        .platform-icon {
+            font-size: 26px;
+            margin-left: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(200,180,255,0.15);
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 500;
+            margin: 4px 4px 0 0;
+        }
+        .badge-yellow { background: #F5B81B22; color: #F5D57E; border: 0.5px solid #F5B81B55; }
+        .badge-purple { background: #7C3AED30; color: #CFB5FF; }
+        .badge-green { background: #2A9D8F30; color: #93F0E2; }
+        
+        .pillar-card {
+            background: rgba(25, 20, 40, 0.8);
+            border-radius: 24px;
+            padding: 1rem;
+            border-left: 4px solid var(--feeri-yellow);
+        }
+        .pillar-num {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(145deg, #F5B81B, #B87CFF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .kpi-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #463c6e;
+            padding: 0.8rem 0;
+        }
+        .week-row {
+            display: grid;
+            grid-template-columns: 85px repeat(7,1fr);
+            gap: 5px;
+            margin-bottom: 10px;
+            font-size: 11px;
+        }
+        .day-cell {
+            background: #201c36;
+            border-radius: 16px;
+            text-align: center;
+            padding: 8px 4px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #e2d9ff;
+        }
+        .cell-inst { background: #71301850; border-bottom: 2px solid #D85A30; }
+        .cell-snap { background: #704e1850; border-bottom: 2px solid #e2a526; }
+        .cell-x { background: #3a3a3a50; border-bottom: 2px solid #b0b0b0; }
+        .cell-yt { background: #a5242450; border-bottom: 2px solid #ff4d4d; }
+        .cell-li { background: #185fa550; border-bottom: 2px solid #5aa9dd; }
+        .cell-fb { background: #534AB760; border-bottom: 2px solid #a78bfa; }
+        
+        .hook-card {
+            display: flex;
+            gap: 10px;
+            background: #18142c;
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+        .script-box {
+            background: #110e22;
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        button.smart-btn {
+            background: linear-gradient(95deg, #2A9D8F, #4c2b8a);
+            border: none;
+            color: white;
+            border-radius: 38px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 6px 8px 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.smart-btn:hover {
+            transform: scale(0.97);
+            background: #F5B81B;
+            color: #0a0a12;
+        }
+        hr {
+            border-color: #3e2e62;
+            margin: 16px 0;
+        }
+        @media (max-width: 700px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .week-row { grid-template-columns: 70px repeat(7,1fr); font-size: 9px; }
+            .main-container { padding: 1rem; }
+        }
+        .metric-highlight {
+            font-size: 32px;
+            font-weight: 700;
+            color: #F5B81B;
+        }
+        .feeri-footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 12px;
+            color: #b8a9e0;
+        }
+        .page-break-avoid {
+            break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <!-- الهوية والرأس -->
+    <div class="hero">
+        <div class="logo-area">
+            <div class="logo-box">
+                <span class="logo-text">FEERI</span>
+                <span class="logo-sub">HOLDING</span>
+            </div>
+            <div class="tagline">
+                لوجستيات ذكية | رؤية 2030
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <span style="background: #6F4FBF30; padding: 6px 12px; border-radius: 60px; font-size: 12px;">📦 B2B + B2C</span>
+            <span style="background: #7C3AED40; padding: 6px 12px; border-radius: 60px; font-size: 12px;">🇸🇦 السعودية</span>
+        </div>
+    </div>
+
+    <!-- تبويبات استراتيجية متكاملة -->
+    <div class="tabs-wrap">
+        <button class="tab-btn active" data-tab="tab1">📊 الاستراتيجية الشاملة</button>
+        <button class="tab-btn" data-tab="tab2">📝 منشورات + سكريبتات</button>
+        <button class="tab-btn" data-tab="tab3">⚙️ دليل المنصات والإنتاج</button>
+        <button class="tab-btn" data-tab="tab4">📈 KPIs + الترندات</button>
+    </div>
+
+    <!-- محتوى التبويب 1: الخطة الرئيسية -->
+    <div id="tab1" class="tab-pane active-pane">
+        <div class="section-title">تحليل المنصات وأدوارها — Feeri Ecosystem</div>
+        <div class="grid-3">
+            <div class="card"><i class="ti ti-brand-instagram platform-icon" style="color:#D85A30"></i> <strong>انستقرام</strong><br>واجهة الجمال والثقة <br><span class="badge badge-yellow">ريلز</span> <span class="badge badge-yellow">ستوري يومي</span><br>B2C + B2B</div>
+            <div class="card"><i class="ti ti-brand-snapchat platform-icon" style="color:#e2a526"></i> <strong>سناب شات</strong><br>وصول سعودي ، كواليس <br><span class="badge badge-yellow">سبوت لايت</span><span class="badge badge-yellow">يوميات</span></div>
+            <div class="card"><i class="ti ti-brand-x platform-icon" style="color:#b0b0b0"></i> <strong>X</strong><br>رأي ومصداقية لوجستية <br><span class="badge badge-purple">ثريدات</span><span class="badge badge-purple">تغريدات قطاعية</span></div>
+            <div class="card"><i class="ti ti-brand-youtube platform-icon" style="color:#ff5a5a"></i> <strong>يوتيوب</strong><br>SEO + محتوى تعليمي طويل <br><span class="badge badge-green">شورتس</span><span class="badge badge-green">فيديو 5 دقائق</span></div>
+            <div class="card"><i class="ti ti-brand-linkedin platform-icon" style="color:#5a9eff"></i> <strong>لينكدإن</strong><br>شراكات B2B واستقطاب <br><span class="badge badge-purple">مقالات</span><span class="badge badge-purple">حالات دراسية</span></div>
+            <div class="card"><i class="ti ti-brand-facebook platform-icon" style="color:#8a7cff"></i> <strong>فيسبوك</strong><br>مجتمع تجار + إعلانات <br><span class="badge badge-green">مجموعات</span><span class="badge badge-green">عروض حصرية</span></div>
+        </div>
+
+        <div class="section-title">ركائز المحتوى الخمس (Feeri Pillars)</div>
+        <div class="grid-2">
+            <div class="pillar-card"><div class="pillar-num">01</div><strong>التعليم اللوجستي</strong><br>نصائح الشحن، اختيار الشريك، تحليل أخطاء التجار</div>
+            <div class="pillar-card"><div class="pillar-num">02</div><strong>قصص النجاح</strong><br>عملاء حقيقيون، نمو مبيعات، الدليل الاجتماعي</div>
+            <div class="pillar-card"><div class="pillar-num">03</div><strong>كواليس Feeri</strong><br>المندوبين، المستودعات، الفريق — إنسانية العلامة</div>
+            <div class="pillar-card"><div class="pillar-num">04</div><strong>رؤية 2030 واللوجستيات</strong><br>ربط الخدمات بمستهدفات المملكة، الاقتصاد الرقمي</div>
+            <div class="pillar-card" style="grid-column: span 2;"><div class="pillar-num">05</div><strong>العروض والتفاعل المباشر</strong><br>استفتاءات، مسابقات، عروض VIP للمتابعين لرفع الوصول العضوي</div>
+        </div>
+
+        <div class="section-title">التقويم الأسبوعي التشغيلي (نموذج تطبيقي)</div>
+        <div class="card" style="overflow-x:auto">
+            <div class="week-row"><div></div><div>الأحد</div><div>الاثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div><div>السبت</div></div>
+            <div class="week-row"><div>انستقرام</div><div class="day-cell cell-inst">ريلز تعليمي</div><div class="day-cell">—</div><div class="day-cell cell-inst">كاروسيل نصائح</div><div class="day-cell">—</div><div class="day-cell cell-inst">قصة نجاح</div><div class="day-cell">—</div><div class="day-cell cell-inst">ستوري تفاعلي</div></div>
+            <div class="week-row"><div>سناب</div><div class="day-cell cell-snap">ستوري يومي</div><div class="day-cell cell-snap">ستوري يومي</div><div class="day-cell cell-snap">ستوري يومي</div><div class="day-cell cell-snap">سبوت لايت</div><div class="day-cell cell-snap">ستوري يومي</div><div class="day-cell cell-snap">كواليس</div><div class="day-cell cell-snap">ستوري يومي</div></div>
+            <div class="week-row"><div>X</div><div class="day-cell cell-x">رأي لوجستي</div><div class="day-cell cell-x">تغريدة إحصاء</div><div class="day-cell">—</div><div class="day-cell cell-x">ثريد أسبوعي</div><div class="day-cell">—</div><div class="day-cell cell-x">تفاعل مجتمع</div><div class="day-cell">—</div></div>
+            <div class="week-row"><div>يوتيوب</div><div class="day-cell">—</div><div class="day-cell cell-yt">شورتس</div><div class="day-cell">—</div><div class="day-cell">—</div><div class="day-cell cell-yt">فيديو أسبوعي</div><div class="day-cell">—</div><div class="day-cell">—</div></div>
+            <div class="week-row"><div>لينكدإن</div><div class="day-cell">—</div><div class="day-cell cell-li">منشور B2B</div><div class="day-cell">—</div><div class="day-cell cell-li">مقال قطاع</div><div class="day-cell">—</div><div class="day-cell">—</div><div class="day-cell">—</div></div>
+            <div class="week-row"><div>فيسبوك</div><div class="day-cell cell-fb">نشر إعلان</div><div class="day-cell">—</div><div class="day-cell cell-fb">منشور مجتمع</div><div class="day-cell">—</div><div class="day-cell cell-fb">عرض حصري</div><div class="day-cell">—</div><div class="day-cell">—</div></div>
+        </div>
+
+        <div class="section-title">خطة التشغيل على 3 مراحل</div>
+        <div class="card" style="border-right: 4px solid #F5B81B;"><strong>🔹 المرحلة 1 – البناء (شهر 1-2)</strong><br>توحيد الهوية، تقويم محتوى، بنك محتوى 30 منشور، تحسين البايو والهايلايتس.</div>
+        <div class="card" style="border-right: 4px solid #6F4FBF;"><strong>🔸 المرحلة 2 – التفعيل (شهر 3-4)</strong><br>إطلاق الريلز الأسبوعية، حملة UGC مع المندوبين والعملاء، إعلانات فيسبوك، مجتمع التجار.</div>
+        <div class="card" style="border-right: 4px solid #2A9D8F;"><strong>🔹 المرحلة 3 – النمو (شهر 5-6)</strong><br>تحديات تفاعلية، هاشتاقات خاصة، شراكات مع مؤثرين تجاريين، تحليل البيانات، حملة ولاء العملاء.</div>
+    </div>
+
+    <!-- التبويب الثاني : منشورات وسكريبتات -->
+    <div id="tab2" class="tab-pane">
+        <div class="section-title">📱 منشورات جاهزة (انستقرام / لينكدإن / سناب)</div>
+        <div class="card">
+            <div><i class="ti ti-brand-instagram" style="color:#F5B81B"></i> <strong>منشور تعليمي (كاروسيل)</strong><br> "5 أشياء قبل تختار شريك توصيل" — رقم: 98.2% نجاح Feeri، تتبع لحظي، دعم الإرجاع. #شريك_لوجستي</div>
+            <hr>
+            <div><i class="ti ti-brand-linkedin"></i> <strong>لينكدإن: لماذا 73% من التجار يخسرون بسبب التوصيل؟</strong><br> خطأ التأخير، غياب التتبع، شريك لايفهم نشاطك — Feeri تحل الثلاثة. CTA: هل تواجه هذه المشكلة؟</div>
+            <hr>
+            <div><i class="ti ti-brand-snapchat"></i> <strong>سناب سبوت لايت (تحدي التوصيل السريع)</strong><br> "تحدي: كم دقيقة يوصل طلبك مع Feeri؟" تايم لابس حقيقي من الاستلام للتسليم في 15 ثانية.</div>
+        </div>
+        <div class="section-title">🎬 سكريبتات فيديو (ريلز ويوتيوب)</div>
+        <div class="script-box">
+            <div><strong>🎥 سكريبت ريلز 30 ث — "يوم مع مندوب Feeri"</strong><br>
+            [هوك] "الساعة 6 الصبح وعندي 47 طلب اليوم" — لقطات سريعة استلام طرود — تطبيق التتبع — تسليم ناجح — "الرابط في البايو لتجربة توصيل مختلف".</div>
+        </div>
+        <div class="script-box">
+            <div><strong>📺 يوتيوب 5 دقائق: كيف تختار شركة توصيل لمتجرك؟</strong><br>
+            المقدمة: إحصائية صادمة → 5 معايير (معدل نجاح >95%، وقت توصيل، تطبيق تتبع، سياسة الإرجاع، دعم) → حالة Feeri الحقيقية → CTA تجربة مجانية.</div>
+        </div>
+        <div class="section-title">🔥 هوكات وافتتاحيات عالية التفاعل</div>
+        <div class="hook-card"><span class="pillar-num" style="font-size: 20px;">⚡</span> "98.2% من طلباتنا توصل في الوقت — هذا الرقم غير حياة آلاف التجار"</div>
+        <div class="hook-card"><span class="pillar-num" style="font-size: 20px;">🎯</span> "لو عميلك انتظر طلبه يومين — كم منهم ما رجعوا؟"</div>
+        <div class="hook-card"><span class="pillar-num" style="font-size: 20px;">🎬</span> "كواليس Feeri: هذا اللي يصير قبل لا يوصلك الطلب"</div>
+    </div>
+
+    <!-- التبويب الثالث: دليل المنصات والإنتاج -->
+    <div id="tab3" class="tab-pane">
+        <div class="section-title">إرشادات متقدمة لكل منصة</div>
+        <div class="grid-2">
+            <div class="card"><i class="ti ti-brand-instagram"></i> <strong>انستقرام</strong><br>📅 3-4 منشورات/أسبوع, ريلز 2x, ستوري يومي, أوقات 7-9م, هاشتاقات 15-20. هايلايتس: خدماتنا/قصص نجاح/التطبيق.</div>
+            <div class="card"><i class="ti ti-brand-snapchat"></i> <strong>سناب شات</strong><br>📸 5-10 ستوريات يومياً, سبوت لايت 2-3 أسبوعياً, استفتاءات يومية, محتوى أصيل غير مصقول, فلتر Feeri خاص.</div>
+            <div class="card"><i class="ti ti-brand-linkedin"></i> <strong>لينكدإن</strong><br>💼 منشورين أسبوعياً, 150-300 كلمة, أيام الاثنين والأربعاء 8-10 صباحاً, هاشتاقات 3-5, CTA سؤال مفتوح.</div>
+            <div class="card"><i class="ti ti-brand-x"></i> <strong>X</strong><br>🐦 2-3 تغريدات/يوم, ثريد أسبوعي كل خميس, تفاعل مع المجتمع, أسلوب جريء ومباشر. هاشتاق واحد أو اثنين.</div>
+        </div>
+        <div class="section-title">🎬 روتين الإنتاج الأسبوعي</div>
+        <div class="card"><strong>الأحد (تخطيط):</strong> تحليل أداء + 3 أفكار جديدة + جدولة. <br> <strong>الاثنين/الثلاثاء (تصوير):</strong> تصوير 5-7 أيام دفعة واحدة، كواليس، ريلز، كاروسيلات. <br> <strong>الأربعاء (مونتاج):</strong> CapCut + كانفا + ترجمة. <br> <strong>يومياً (إدارة مجتمع):</strong> رد على التعليقات والرسائل خلال ساعتين.</div>
+        <div class="section-title">معادلة المحتوى الذهبية لـ Feeri</div>
+        <div class="card">
+            <div>📚 40% تعليمي (نصائح لوجستية)</div>
+            <div>👥 30% بشري (مندوبين، عملاء، فريق)</div>
+            <div>💬 20% تفاعلي (استفتاءات، تحديات)</div>
+            <div>🛒 10% ترويجي مباشر (عروض، خدمات)</div>
+            <div style="margin-top: 10px; background: #7C3AED30; border-radius: 20px; padding: 8px;">⚡ قاعدة: لا تبيع كل منشور، قدّم قيمة أولاً → 90% قيمة + 10% بيع = نمو مستدام.</div>
+        </div>
+    </div>
+
+    <!-- التبويب الرابع: مؤشرات النجاح والترندات -->
+    <div id="tab4" class="tab-pane">
+        <div class="section-title">🎯 أهداف 6 أشهر (KPIs)</div>
+        <div class="card">
+            <div class="kpi-row"><span>📈 متابعو انستقرام (نمو عضوي+مدفوع)</span><span class="metric-highlight">+10,000</span></div>
+            <div class="kpi-row"><span>📹 مشاهدات الريلز الشهرية + يوتيوب شورتس</span><span class="metric-highlight">+500K</span></div>
+            <div class="kpi-row"><span>❤️ معدل تفاعل انستقرام+سناب</span><span class="metric-highlight">5%+</span></div>
+            <div class="kpi-row"><span>🏢 عملاء B2B جدد من لينكدإن</span><span class="metric-highlight">+50 عميل</span></div>
+            <div class="kpi-row"><span>📲 تحميلات تطبيق Feeri</span><span class="metric-highlight">+5,000</span></div>
+        </div>
+        <div class="section-title">🔥 أبرز تراندات 2025 في اللوجستيات السعودية</div>
+        <div class="card">
+            <div><i class="ti ti-video"></i> <strong>UGC محتوى المندوبين والعملاء</strong> — الأكثر مصداقية على سناب وانستقرام.</div>
+            <div><i class="ti ti-trending-up"></i> <strong>ربط الخدمة برؤية 2030 والاقتصاد الرقمي</strong> — روّج في لينكدإن وX.</div>
+            <div><i class="ti ti-clock"></i> <strong>تحديات التوصيل السريع (Real-Time)</strong> — إثبات وقت فعّال.</div>
+            <div><i class="ti ti-device-mobile"></i> <strong>الفيديو القصير العمودي (Reels / Spotlight)</strong> — 15-30 ثانية مع ترجمة.</div>
+            <div><i class="ti ti-robot"></i> <strong>الذكاء الاصطناعي في اللوجستيات</strong> — اشرح كيف تستخدم Feeri التقنية لجذب الشركات.</div>
+        </div>
+        <div class="section-title">🚀 توصيات استراتيجية سريعة</div>
+        <div class="card">
+            ✓ إطلاق هاشتاق خاص #Feeri_Express لتحديات التوصيل.<br>
+            ✓ شراكات مع 3 مؤثرين في قطاع التجارة الإلكترونية بالرياض وجدة.<br>
+            ✓ إعادة استهداف زوار الموقع عبر فيسبوك وإعلانات انستقرام.<br>
+            ✓ تحويل قصص النجاح إلى PDF للمبيعات B2B على لينكدإن.
+        </div>
+    </div>
+
+    <!-- خاتمة مع مساعد سريع -->
+    <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+        <button class="smart-btn" onclick="alert('📋 خطة الإعلانات المدفوعة: فيسبوك+انستقرام ريتارجت، 5000 ريال/شهر)')">📢 خطة إعلانات مدفوعة</button>
+        <button class="smart-btn" onclick="alert('📅 20 فكرة جاهزة: ثريدات لوجستية، تحديات سبوت لايت، كاروسيل أخطاء التجار، يوميات مندوب.')">💡 20 فكرة محتوى شهر كامل</button>
+        <button class="smart-btn" onclick="alert('🤝 التعاقد مع 3 مؤثرين في التجارة الإلكترونية + محتوى unboxing.')">🌟 استراتيجية المؤثرين</button>
+    </div>
+    <div class="feeri-footer">
+        Feeri Holding — حلول لوجستية ذكية لتجارة إلكترونية أسرع | جميع الحقوق محفوظة © 2026
+    </div>
+</div>
+
+<script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+    if(tabs.length) {
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                panes.forEach(pane => pane.classList.remove('active-pane'));
+                document
